@@ -14,7 +14,7 @@ public class ConsultaNombreEmpleado {
             System.out.println("Introduce la letra a buscar:");
             char c = sc.next().charAt(0);
 
-            String sql = "SELECT * FROM empleado WHERE NOMBRE LIKE '%" + c + "%'";
+            String sql = "SELECT * FROM empleado WHERE NOMBRE LIKE '%" + c + "%'";//No ponemos ; ya que da error
             ResultSet rs = stmt.executeQuery(sql);
 
             while(rs.next()){
@@ -23,6 +23,15 @@ public class ConsultaNombreEmpleado {
                 int salario = rs.getInt("salario");
 
                 System.out.println(id + " " + nombre + " " + salario);
+            }
+            System.out.println();
+
+            String promedio = "SELECT AVG(salario) as salario FROM empleado"; //le ponemos nombre a la columna para poder referenciarla en * mas facilmente
+            ResultSet rs1 = stmt.executeQuery(promedio);
+
+            while(rs1.next()){
+                int salario1 = rs1.getInt("salario");//*
+                System.out.println("Salario promedio: "  + salario1);
             }
 
         }catch (Exception e){
